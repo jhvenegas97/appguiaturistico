@@ -21,7 +21,7 @@ bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
-    provideRouter(routes, withPreloading(PreloadAllModules)), provideFirebaseApp(() => initializeApp({ projectId: "quiz-72f7e", appId: "1:1009361275865:web:538faf62b2a6b653d967c8", databaseURL: "https://quiz-72f7e-default-rtdb.firebaseio.com", storageBucket: "quiz-72f7e.firebasestorage.app", apiKey: "AIzaSyCQfMNbKwYKR4NWYjHjqKF-tNIIfBLYjPE", authDomain: "quiz-72f7e.firebaseapp.com", messagingSenderId: "1009361275865"/*, projectNumber: "1009361275865", version: "2"*/ })), provideFirestore(() => getFirestore()), provideDatabase(() => getDatabase()), provideMessaging(() => getMessaging()),
+    provideRouter(routes, withPreloading(PreloadAllModules)), provideFirebaseApp(() => initializeApp({ projectId: "quiz-72f7e", appId: "1:1009361275865:web:538faf62b2a6b653d967c8", databaseURL: "https://quiz-72f7e-default-rtdb.firebaseio.com", storageBucket: "quiz-72f7e.firebasestorage.app", apiKey: "", authDomain: "quiz-72f7e.firebaseapp.com", messagingSenderId: "1009361275865"/*, projectNumber: "1009361275865", version: "2"*/ })), provideFirestore(() => getFirestore()), provideDatabase(() => getDatabase()), provideMessaging(() => getMessaging()),
     provideAuth(() => {
       if (Capacitor.isNativePlatform()) {
         return initializeAuth(getApp(), {
