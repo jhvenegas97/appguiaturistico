@@ -1,0 +1,7 @@
+{
+  "name": "AndarApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

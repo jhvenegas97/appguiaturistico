@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/upsert-customer-profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Ruta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (!isLoading && transformedData) {
+  <ng-container>
+    <app-path-summary [categories]="transformedData.categories || []"
+      [selectedItems]="transformedData.selectedItems || {}">
+    </app-path-summary>
+  </ng-container>
+  }
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando datos...</p>
+  </div>
+  }
+</ion-content>

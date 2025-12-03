@@ -1,0 +1,13 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/upsert-customer-profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Perfil Detallado del Cliente</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-customer-full-details *ngIf="profileData" [profile]="profileData"></app-customer-full-details>
+  <p *ngIf="!profileData">Cargando perfil...</p>
+</ion-content>

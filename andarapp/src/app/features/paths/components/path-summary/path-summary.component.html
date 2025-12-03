@@ -1,0 +1,27 @@
+<ion-card >
+  <ion-card-header>
+    <ion-card-title>Resumen de la Ruta Creada</ion-card-title>
+    <ion-card-subtitle>Total: {{ getTotalSelected() }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <div *ngFor="let group of getGroups()">
+      <h1>{{ translateCategory(group) | titlecase }}</h1>
+
+      <div *ngFor="let cat of getCategoriesForGroup(group)">
+        <h3>{{ cat }} ({{ selectedItems[group][cat].length }})</h3>
+        <div class="cards-grid">
+          <ion-card *ngFor="let item of selectedItems[group][cat]" class="mini-card">
+            <div class="image-container">
+              <img [src]="item.image" alt="{{ item.name }}" />
+            </div>
+            <ion-card-content>
+              <h5>{{ item.name }}</h5>
+              <p>{{ item.email }}</p>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>

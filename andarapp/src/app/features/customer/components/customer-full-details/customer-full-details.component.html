@@ -1,0 +1,19 @@
+<ion-content>
+  <!-- Resumen del Perfil -->
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>Resumen del Perfil</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Quién viaja:</strong> {{ profile.whoTravels || '-' }}</p>
+      <p><strong>Edades:</strong> {{ profile.ages || '-' }}</p>
+      <p><strong>Presupuesto:</strong> {{ profile.budget || '-' }}</p>
+      <p><strong>Necesidades especiales:</strong> {{ profile.specialNeeds || '-' }}</p>
+      <p><strong>Intereses:</strong> {{ profile.interests.length ? profile.interests.join(', ') : '-' }}</p>
+      <p><strong>Ritmo de viaje:</strong> {{ profile.travelPace || '-' }}</p>
+    </ion-card-content>
+  </ion-card>
+<ion-button expand="block" color="primary" routerLink="/upsert-path">
+    Crear Ruta
+  </ion-button>
+</ion-content>

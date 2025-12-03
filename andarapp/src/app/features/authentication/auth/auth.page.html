@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start" *ngIf="currentPage !== 'login'">
+      <ion-back-button defaultHref="/auth/login"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ pageTitle }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <app-auth-form
+    (formSubmitted)="handleUserCredentials($event)"
+    [actionButtonText]="actionButtonText"
+    [isPasswordResetPage]="currentPage === 'reset'"
+  ></app-auth-form>
+
+  <ion-button
+    *ngIf="currentPage !== 'signup'"
+    expand="block"
+    fill="clear"
+    routerLink="/auth/signup"
+  >
+    Crear una nueva cuenta
+  </ion-button>
+
+  <ion-button
+    *ngIf="currentPage !== 'reset'"
+    expand="block"
+    fill="clear"
+    routerLink="/auth/reset"
+  >
+    Olvidé mi contraseña
+  </ion-button>
+</ion-content>

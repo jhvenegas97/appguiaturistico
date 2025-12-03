@@ -1,0 +1,28 @@
+<form [formGroup]="authForm">
+  <ion-input
+    formControlName="email"
+    type="email"
+    placeholder="Tu dirección de correo electrónico"
+    label="Email:"
+    fill="outline"
+    helper-text="Por favor ingresa un email valido"
+  ></ion-input>
+
+  <ion-input
+    *ngIf="!isPasswordResetPage()"
+    formControlName="password"
+    type="password"
+    placeholder="Tu contraseña"
+    label="Contraseña:"
+    fill="outline"
+    helper-text="Por favor ingresa tu contraseña"
+  ></ion-input>
+
+  <ion-button
+    (click)="submitCredentials(authForm)"
+    expand="block"
+    [disabled]="!authForm.valid"
+  >
+    {{ actionButtonText() }}
+  </ion-button>
+</form>

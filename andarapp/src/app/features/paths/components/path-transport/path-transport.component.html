@@ -1,0 +1,81 @@
+<ion-card>
+  <!-- Chips de categorías -->
+  <ion-card-header>
+    <ion-chip *ngFor="let cat of categories" [color]="cat === selectedCategory ? 'primary' : 'medium'"
+      (click)="selectCategory(cat)">
+      {{ cat }}
+    </ion-chip>
+  </ion-card-header>
+
+  @if (isLoading) {
+  <div class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando datos...</p>
+  </div>
+  }
+  
+  @if (!isLoading){
+  <!-- Carrusel principal -->
+  <div class="carousel-container" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+    <!-- Botón izquierdo -->
+    <ion-button fill="clear" (click)="prev()" [disabled]="currentIndex === 0">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-button>
+
+    <!-- Contenedor del slide -->
+    <div class="carousel-slide-wrapper">
+      <div class="carousel-slide" [style.transform]="getSlideTransform()">
+        <ion-card *ngFor="let item of currentItems" class="carousel-item" (click)="toggleSelect(item)"
+          [class.selected]="item.selected">
+          <div class="image-container">
+            <img [src]="item.image" alt="transport" />
+            <ion-icon *ngIf="item.selected" name="checkmark-circle" class="check-icon"></ion-icon>
+          </div>
+          <ion-card-content>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.email }}</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Botón derecho -->
+    <ion-button fill="clear" (click)="next()" [disabled]="currentIndex === currentItems.length - 1">
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </ion-button>
+  </div>
+  }
+
+  <!-- Dots inferiores -->
+  <div class="dots" *ngIf="currentItems.length > 1">
+    <span *ngFor="let item of currentItems; let i = index" [class.active]="i === currentIndex" (click)="goToIndex(i)">
+    </span>
+  </div>
+
+  <!-- Lista de seleccionados -->
+  <div class="ion-padding">
+    <div class="selected-list">
+      <h4>Seleccionados</h4>
+
+      <div *ngFor="let cat of categories">
+        <h5>{{ cat }} ({{ selectedItems[cat]?.length || 0 }})</h5>
+
+        <ion-list *ngIf="getSelectedItems(cat).length > 0">
+          <ion-item *ngFor="let sel of getSelectedItems(cat)">
+            <ion-avatar slot="start">
+              <img [src]="sel.image" />
+            </ion-avatar>
+            <ion-label>
+              <h3>{{ sel.name }}</h3>
+              <p>{{ sel.email }}</p>
+            </ion-label>
+            <ion-button fill="clear" color="danger" (click)="removeSelected(sel)">
+              <ion-icon name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+
+        <p *ngIf="!selectedItems[cat]?.length">No hay elementos seleccionados</p>
+      </div>
+    </div>
+  </div>

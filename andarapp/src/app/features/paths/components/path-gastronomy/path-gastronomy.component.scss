@@ -1,0 +1,138 @@
+.carousel-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.carousel-slide-wrapper {
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden; /* ✅ permite mostrar la sombra */
+  position: relative;
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+  width: 100%;
+  padding: 20px 0px; /* ✅ deja un espacio para que la sombra no se corte */
+  justify-content: flex-center;
+}
+
+.carousel-item {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0px; /* ✅ espacio para la sombra sin afectar alineación */
+  padding: 0;
+}
+
+.carousel-item:active {
+  transform: scale(0.98);
+}
+
+.carousel-item.selected {
+  background-color: rgba(var(--ion-color-primary-rgb), 0.1);
+  border: 3px solid var(--ion-color-primary);
+  box-shadow: 0 0 14px rgba(var(--ion-color-primary-rgb), 0.6);
+}
+
+.image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.image-container .check-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--ion-color-success);
+  font-size: 38px;
+  background: white;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: gray;
+  opacity: 0.4;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dots span.active {
+  background-color: var(--ion-color-primary);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.selected-list {
+  margin-top: 15px;
+}
+
+.selected-list h4 {
+  text-align: center;
+  color: var(--ion-color-primary);
+}
+
+@media (max-width: 480px) {
+  .carousel-slide-wrapper {
+    max-width: 320px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px; /* Adjust based on your carousel height */
+  gap: 16px;
+}
+
+.loading-container p {
+  color: var(--ion-color-medium);
+  margin: 0;
+}

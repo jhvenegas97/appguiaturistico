@@ -1,0 +1,56 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+  /* Primary: #16E2C7 */
+  --ion-color-primary: #16E2C7;
+  --ion-color-primary-rgb: 22,226,199;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0,0,0;
+  --ion-color-primary-shade: #14cbb3;
+  --ion-color-primary-tint: #2be6cf;
+
+  /* Secondary: #03939B */
+  --ion-color-secondary: #03939B;
+  --ion-color-secondary-rgb: 3,147,155;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #037f87;
+  --ion-color-secondary-tint: #1ca3aa;
+
+  /* Tertiary: medium neutral #3E4B46 */
+  --ion-color-tertiary: #3E4B46;
+  --ion-color-tertiary-rgb: 62,75,70;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255,255,255;
+  --ion-color-tertiary-shade: #373f3e;
+  --ion-color-tertiary-tint: #55605c;
+
+  /* Light: #E2F8F5 */
+  --ion-color-light: #E2F8F5;
+  --ion-color-light-rgb: 226,248,245;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0,0,0;
+  --ion-color-light-shade: #c7dad7;
+  --ion-color-light-tint: #e6f9f6;
+
+  /* Dark: #3E4B46 */
+  --ion-color-dark: #3E4B46;
+  --ion-color-dark-rgb: 62,75,70;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255,255,255;
+  --ion-color-dark-shade: #373f3e;
+  --ion-color-dark-tint: #55605c;
+
+  /* Optional success/warning based on palette harmony */
+  --ion-color-success: #16E2C7;
+  --ion-color-warning: #03939B;
+}
+
+ion-content {
+  --background: #E2F8F5;
+}
+
+ion-toolbar {
+  --background: #03939B;
+  --color: #ffffff;
+}

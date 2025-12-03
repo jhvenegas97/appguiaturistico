@@ -1,0 +1,25 @@
+.customer-card {
+  background-color: #f8fafc;
+  border-radius: 12px;
+  box-shadow: none;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  ion-card-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0f172a;
+  }
+
+  ion-card-content {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}

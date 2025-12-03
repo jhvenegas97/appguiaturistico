@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/upsert-customer-profile"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear o Actualizar Ruta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-loading [isOpen]="loading" message="Cargando..." spinner="crescent"></ion-loading>
+
+<ion-content>
+  <div class="page-container">
+    <div class="ion-padding">
+      <h2 class="ion-text-center">Selecciona tu medio de transporte</h2>
+      <p class="ion-text-center">Explora las opciones disponibles según tu preferencia.</p>
+    </div>
+    <app-path-transport (selectionChange)="onTransportChange($event)"></app-path-transport>
+    <div class="ion-padding">
+      <h2 class="ion-text-center">Gastronomía</h2>
+      <p class="ion-text-center">La comida es una parte fundamental de cualquier viaje. Integra experiencias culinarias auténticas en tus rutas.
+      </p>
+    </div>
+    <app-path-gastronomy (selectionChange)="onGastronomyChange($event)"></app-path-gastronomy>
+    <div class="ion-padding">
+      <h2 class="ion-text-center">Otros Servicios Turísticos</h2>
+      <p class="ion-text-center">Estos servicios adicionales pueden convertir un buen viaje en una experiencia inolvidable y sin preocupaciones.
+      </p>
+    </div>
+    <app-path-other-services (selectionChange)="onOtherServicesChange($event)"></app-path-other-services>
+    
+    <div class="ion-padding">
+      <ion-button expand="block" color="primary" (click)="createOrUpdatePath()">
+        Crear o Actualizar Ruta
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

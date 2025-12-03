@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Crear Perfil Cliente</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        Logout
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-loading [isOpen]="loading" message="Cargando..." spinner="crescent"></ion-loading>
+
+<ion-content class="ion-padding">
+  <h1 class="ion-text-center">Caracterización del Cliente</h1>
+  <p class="ion-text-center">
+    Comprender a tus clientes es el primer paso para diseñar un viaje que realmente les encante.
+    Utiliza estas preguntas para construir su perfil.
+  </p>
+
+  <div class="grid-container">
+    <app-traveler-profile-form (formChange)="onTravelerProfileChange($event)"></app-traveler-profile-form>
+    <app-interests-rhythm-form (formChange)="onInterestsRhythmChange($event)"></app-interests-rhythm-form>
+    <app-special-needs-form (formChange)="onSpecialNeedsChange($event)"></app-special-needs-form>
+  </div>
+
+  <ion-button expand="block" color="primary" (click)="summarizeProfile()">
+    Resumir Perfil del Cliente
+  </ion-button>
+
+</ion-content>

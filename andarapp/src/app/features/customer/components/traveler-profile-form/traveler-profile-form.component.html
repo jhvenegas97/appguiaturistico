@@ -1,0 +1,38 @@
+<form [formGroup]="form">
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>Perfil del Viajero</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label>¿Quién viaja?</ion-label>
+        <ion-select formControlName="whoTravels">
+          <ion-select-option value="solo">Solo</ion-select-option>
+          <ion-select-option value="pareja">Pareja</ion-select-option>
+          <ion-select-option value="familia">Familia</ion-select-option>
+          <ion-select-option value="grupo">Grupo</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Edades</ion-label>
+        <ion-input
+          formControlName="ages"
+          placeholder="Ej: 30-40, niños 5-10">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Presupuesto</ion-label>
+        <ion-select formControlName="budget">
+          <ion-select-option value="bajo">Bajo</ion-select-option>
+          <ion-select-option value="medio">Medio</ion-select-option>
+          <ion-select-option value="alto">Alto</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+</form>

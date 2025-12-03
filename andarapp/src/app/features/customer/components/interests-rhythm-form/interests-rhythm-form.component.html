@@ -1,0 +1,35 @@
+<form [formGroup]="form">
+<ion-card color="light">
+  <ion-card-header>
+    <ion-card-title>Intereses y Ritmo</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <ion-item>
+      <ion-label position="stacked">Intereses (selecciona varios)</ion-label>
+
+      <!-- MULTIPLE SELECT -->
+      <ion-select formControlName="interests" multiple="true">
+        <ion-select-option value="Naturaleza">Naturaleza</ion-select-option>
+        <ion-select-option value="Compras">Compras</ion-select-option>
+        <ion-select-option value="Vida nocturna">Vida nocturna</ion-select-option>
+        <ion-select-option value="Historia">Historia</ion-select-option>
+        <ion-select-option value="Arte">Arte</ion-select-option>
+        <ion-select-option value="Deportes">Deportes</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Ritmo de viaje</ion-label>
+
+      <ion-select formControlName="travelPace">
+        <ion-select-option value="tranquilo">Tranquilo (pocas actividades)</ion-select-option>
+        <ion-select-option value="moderado">Moderado</ion-select-option>
+        <ion-select-option value="activo">Activo (muchas actividades)</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+  </ion-card-content>
+</ion-card>
+</form>
